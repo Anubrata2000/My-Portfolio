@@ -44,3 +44,4 @@
 @keyframes morph { 50% { border-radius: 65% 35% 60% 40%; transform: rotate(18deg) scale(.92); } to { border-radius: 48% 52% 35% 65%; transform: rotate(-15deg) scale(1.05); } }
 @media (max-width: 768px) { .content { width: 86%; padding: 140px 0 180px; } .scene { inset: 3vw; } .sphere { width: 55vw; right: 2%; top: 16%; opacity: .5; } .arch, .orbit { width: 55vw; height: 55vw; right: 2%; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } }
+@media (max-width: 768px) { .portrait { right: 28%; } }
