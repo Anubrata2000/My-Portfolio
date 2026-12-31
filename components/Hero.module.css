@@ -25,3 +25,21 @@
 @keyframes orbit { to { transform: rotateX(65deg) rotateZ(335deg); } }
 @media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.5rem, 13vw, 6rem); } .arch { width: 70vw; left: 35%; } .sphere { right: 4%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -10%; } .portrait { bottom: 9%; } .bottom span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } .actions a { transition: none; } }
+/* Active Theory-inspired cinematic study */
+.hero { background: #050506; }
+.scene { background: radial-gradient(ellipse at 72% 44%, #350a10, #080609 45%, #050506 72%); }
+.scene::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#e66d79 1px, transparent 1.5px), radial-gradient(#b44755 1px, transparent 1.5px); background-size: 83px 91px, 137px 127px; background-position: 10px 20px, 40px 60px; opacity: .28; animation: drift 20s linear infinite; }
+.scene::after { background: linear-gradient(90deg, #050506ee, transparent 75%), linear-gradient(0deg, #050506, transparent 25%); }
+.arch { display: none; }
+.sphere { width: clamp(220px, 34vw, 520px); right: 11%; top: 20%; background: radial-gradient(circle, #09070a 0 52%, #35151b 53%, #f0abb2 55%, #54131d 58%, #e36170 60%, #19080d 63%, transparent 65%); box-shadow: none; filter: drop-shadow(0 0 32px #a4152688); animation: tiltRing 12s ease-in-out infinite alternate; }
+.orbit { width: 37vw; right: 9%; top: 16%; border: 1px solid #f29ca466; animation: orbit 16s linear infinite; }
+.floor { display: none; }
+.content { padding: 150px 0; }
+.content h1 { font-size: clamp(3.5rem, 7vw, 7.5rem); letter-spacing: -.055em; }
+.content h1 span { color: #df4454; }
+.portrait { width: clamp(80px, 9vw, 140px); opacity: .8; }
+.eyebrow, .bottom { color: #c58a90; }
+@keyframes tiltRing { from { transform: perspective(700px) rotateY(-28deg) rotateX(12deg); } to { transform: perspective(700px) rotateY(28deg) rotateX(-12deg) rotateZ(30deg); } }
+@keyframes drift { to { transform: translateY(-100px); } }
+@media (max-width: 768px) { .sphere { width: 60vw; right: -5%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -8%; } .content { padding: 150px 0 180px; } }
+@media (prefers-reduced-motion: reduce) { .scene::before, .sphere, .orbit { animation: none; } }
