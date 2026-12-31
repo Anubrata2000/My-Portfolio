@@ -26,3 +26,7 @@
 @media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.5rem, 13vw, 6rem); } .arch { width: 70vw; left: 35%; } .sphere { right: 4%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -10%; } .portrait { bottom: 9%; } .bottom span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } .actions a { transition: none; } }
 @media (max-width: 768px) { .portrait { right: 28%; } }
+/* A gentle spatial response keeps the architectural layers in motion. */
+.arch { translate: var(--mx, 0px) var(--my, 0px); transition: translate 1.2s cubic-bezier(.2, .7, .2, 1); }
+.sphere, .orbit { translate: calc(0px - var(--mx, 0px)) calc(0px - var(--my, 0px)); transition: translate .9s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: none), (prefers-reduced-motion: reduce) { .arch, .sphere, .orbit { translate: none; transition: none; } }
