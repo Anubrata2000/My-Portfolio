@@ -169,3 +169,5 @@ html {
 :where(#about,#experience,#education,#projects,#contact) a, :where(#about,#experience,#education,#projects,#contact) button { transition: color .3s, background-color .3s, border-color .3s; }
 @media (max-width: 700px) { #projects .grid { grid-template-columns: 1fr; } #projects .grid > :first-child { grid-column: auto; } :where(#about,#experience,#education,#projects,#contact) h2 { font-size: clamp(3rem, 12vw, 5rem); } }
 @media (prefers-reduced-motion: reduce) { #projects .grid *, #projects .grid > * { transition: none !important; } }
+@keyframes uncommonWorkScale { from { scale: .86; opacity: .8; } to { scale: 1; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { #projects .glass-card img { animation: uncommonWorkScale linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; } } }
