@@ -43,3 +43,4 @@
 @keyframes drift { to { transform: translateY(-100px); } }
 @media (max-width: 768px) { .sphere { width: 60vw; right: -5%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -8%; } .content { padding: 150px 0 180px; } }
 @media (prefers-reduced-motion: reduce) { .scene::before, .sphere, .orbit { animation: none; } }
+@media (max-width: 768px) { .portrait { right: 28%; } }
