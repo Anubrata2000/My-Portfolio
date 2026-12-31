@@ -93,9 +93,9 @@ export default function Education() {
 
                                         <div className="flex flex-col gap-2">
                                             <div className={`flex flex-col ${index % 2 === 0 ? 'md:items-end' : 'md:items-start'}`}>
-                                                <div className={`flex items-center gap-4 mb-2 ${index % 2 === 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
+                                                <div className={`flex items-center flex-wrap gap-4 mb-2 ${index % 2 === 0 ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
                                                     <h3 className="text-xl font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">{edu.school}</h3>
-                                                    <span className="text-[var(--accent)] text-xs font-bold px-2 py-1 rounded bg-[var(--foreground)]/5 border border-[var(--accent)]/20 shadow-[0_0_10px_rgba(245,10,14,0.2)]">
+                                                    <span className="whitespace-nowrap shrink-0 text-[var(--accent)] text-xs font-bold px-2 py-1 rounded bg-[var(--foreground)]/5 border border-[var(--accent)]/20 shadow-[0_0_10px_rgba(245,10,14,0.2)]">
                                                         {edu.year}
                                                     </span>
                                                 </div>
