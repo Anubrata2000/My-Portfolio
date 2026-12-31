@@ -1,3 +1,4 @@
+import BackToTop from "@/components/BackToTop";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -80,6 +81,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <CustomCursor />
         <ChatWidget />
+        <BackToTop />
         {children}
         <script
           type="application/ld+json"
