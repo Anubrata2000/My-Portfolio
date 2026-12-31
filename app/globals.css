@@ -165,3 +165,5 @@ html {
 #projects .glass-card:hover img { transform: scale(1.04); filter: saturate(1) contrast(1.05); }
 :where(#experience,#education,#contact) button, :where(#experience,#education,#contact) a { transition: color .3s ease, background-color .3s ease, border-color .3s ease, transform .3s ease; }
 @media (prefers-reduced-motion: reduce) { :where(#about,#experience,#education,#projects,#contact) .glass-card, #projects img { transition: none; } :where(#about,#experience,#education,#projects,#contact) .glass-card:hover { transform: none; } #projects .glass-card:hover img { transform: none; } }
+@keyframes activeWorkDrift { from { scale: 1.14; translate: 0 5%; } to { scale: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { #projects .glass-card img { animation: activeWorkDrift linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; } } }
