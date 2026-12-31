@@ -25,3 +25,4 @@
 @keyframes orbit { to { transform: rotateX(65deg) rotateZ(335deg); } }
 @media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.5rem, 13vw, 6rem); } .arch { width: 70vw; left: 35%; } .sphere { right: 4%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -10%; } .portrait { bottom: 9%; } .bottom span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } .actions a { transition: none; } }
+@media (max-width: 768px) { .portrait { right: 28%; } }
