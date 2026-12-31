@@ -153,3 +153,15 @@ html {
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;
 }
+
+/* Active Theory-inspired cinematic field */
+:where(#about,#experience,#education,#projects,#contact) { padding-top: clamp(6rem, 10vw, 9rem); padding-bottom: clamp(6rem, 10vw, 9rem); border-top: 1px solid rgba(245,0,0,.2); scroll-margin-top: 4rem; }
+:where(#about,#experience,#education,#projects,#contact) h2 { font-size: clamp(3rem, 6vw, 6rem); line-height: 1; letter-spacing: -.035em; font-weight: 500; }
+:where(#about,#experience,#education,#projects,#contact) { background-image: radial-gradient(ellipse at 75% 12%, rgba(119,0,20,.16), transparent 45%), linear-gradient(180deg, #080809, #12080b 55%, #080809); border-top: 1px solid rgba(255,255,255,.08); }
+:where(#about,#experience,#education,#projects,#contact) h2 { color: #f3eded; text-transform: uppercase; }
+:where(#about,#experience,#education,#projects,#contact) .glass-card { background: linear-gradient(135deg, rgba(45,27,31,.75), rgba(10,10,12,.9)); border: 1px solid rgba(255,180,190,.14); border-radius: 1.5rem; box-shadow: inset 0 1px rgba(255,255,255,.06), 0 24px 70px rgba(0,0,0,.24); transition: border-color .5s ease, transform .5s ease, box-shadow .5s ease; }
+:where(#about,#experience,#education,#projects,#contact) .glass-card:hover { border-color: rgba(255,66,92,.5); box-shadow: inset 0 1px rgba(255,255,255,.08), 0 24px 80px rgba(120,0,20,.18); transform: translateY(-4px); }
+#projects img { filter: saturate(.8) contrast(1.08); transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+#projects .glass-card:hover img { transform: scale(1.04); filter: saturate(1) contrast(1.05); }
+:where(#experience,#education,#contact) button, :where(#experience,#education,#contact) a { transition: color .3s ease, background-color .3s ease, border-color .3s ease, transform .3s ease; }
+@media (prefers-reduced-motion: reduce) { :where(#about,#experience,#education,#projects,#contact) .glass-card, #projects img { transition: none; } :where(#about,#experience,#education,#projects,#contact) .glass-card:hover { transform: none; } #projects .glass-card:hover img { transform: none; } }
