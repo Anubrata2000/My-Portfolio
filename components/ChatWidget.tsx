@@ -10,11 +10,14 @@ export default function ChatWidget() {
     const [isOpen, setIsOpen] = useState(false);
     const [isChatMode, setIsChatMode] = useState(false);
     const [input, setInput] = useState("");
+    const [markdown, setMarkdown] = useState<{ name: string; text: string } | null>(null);
+    const [fileError, setFileError] = useState("");
     const [messages, setMessages] = useState<{ role: 'user' | 'bot', text: string }[]>([
         { role: 'bot', text: "Hello! I'm Anubrata's AI assistant. Ask me anything about his work, skills, or experience!" }
     ]);
     const [isLoading, setIsLoading] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+const readMarkdown = async (file?: File) => { if (!file) return; if (!/\.(md|markdown)$/i.test(file.name) || file.size > 16384) { setMarkdown(null); setFileError("Choose a .md or .markdown file up to 16 KB."); return; } try { const text = await file.text(); if (!text.trim()) { setMarkdown(null); setFileError("The file is empty."); return; } setMarkdown({ name: file.name, text }); setFileError(""); } catch { setMarkdown(null); setFileError("Could not read the file."); } };
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -36,7 +39,7 @@ export default function ChatWidget() {
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: userMessage }),
+                body: JSON.stringify({ message: userMessage, markdown: markdown?.text }),
             });
 
             const data = await res.json();
@@ -136,7 +139,7 @@ export default function ChatWidget() {
                                 <div className="flex-grow overflow-y-auto p-4 space-y-3 scrollbar-thin scrollbar-thumb-gray-700">
                                     {messages.map((msg, idx) => (
                                         <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                            <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${msg.role === 'user' ? 'bg-[var(--accent)] text-white' : 'bg-zinc-800 text-gray-200 border border-white/10'}`}>
+                                            <div className={`max-w-[80%] p-3 rounded-2xl text-sm whitespace-pre-wrap ${msg.role === 'user' ? 'bg-[var(--accent)] text-white' : 'bg-zinc-800 text-gray-200 border border-white/10'}`}>
                                                 {msg.text}
                                             </div>
                                         </div>
@@ -155,6 +158,7 @@ export default function ChatWidget() {
 
                                 {/* Input Area */}
                                 <div className="p-3 bg-black border-t border-white/10">
+                                <div className="mb-2 text-xs text-gray-400"><label className="cursor-pointer underline">Attach Markdown (max 16 KB)<input type="file" accept=".md,.markdown" className="sr-only" onChange={(e) => { void readMarkdown(e.target.files?.[0]); e.target.value = ""; }} /></label><span> · Sent to Gemini with each question</span>{markdown && <p>{markdown.name} <button type="button" className="underline" onClick={() => setMarkdown(null)}>Remove</button></p>}{fileError && <p role="alert">{fileError}</p>}</div>
                                     <div className="flex gap-2">
                                         <input
                                             type="text"
