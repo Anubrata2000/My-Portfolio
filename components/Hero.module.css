@@ -25,3 +25,22 @@
 @keyframes orbit { to { transform: rotateX(65deg) rotateZ(335deg); } }
 @media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.5rem, 13vw, 6rem); } .arch { width: 70vw; left: 35%; } .sphere { right: 4%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -10%; } .portrait { bottom: 9%; } .bottom span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } .actions a { transition: none; } }
+/* Lusion-inspired framed, kinetic study */
+.hero { background: #09090a; padding: 2vw; min-height: 100svh; }
+.scene { inset: 2vw; border-radius: 4px; background: #a80d20; }
+.scene::after { background: linear-gradient(90deg, #100b0d 0%, #170b0def 38%, #920b1b33 72%), linear-gradient(0deg, #10090a99, transparent 30%); }
+.arch { width: 32vw; height: 32vw; left: auto; right: 10%; top: 18%; bottom: auto; border: 2px solid #ffdedb99; border-radius: 38% 62% 55% 45%; box-shadow: none; animation: spinShape 16s linear infinite; }
+.orbit { width: 32vw; right: 10%; top: 18%; border: 2px solid #22050b88; animation: spinShape 12s linear infinite reverse; }
+.sphere { width: clamp(180px, 30vw, 500px); right: 11%; top: 20%; border-radius: 35% 65% 48% 52%; background: radial-gradient(circle at 25% 28%, #ffd4cb, #d72d3e 22%, #790c1e 53%, #13060b 80%); box-shadow: 25px 45px 70px #21000799, inset -30px -20px 55px #070307aa; animation: morph 9s ease-in-out infinite alternate; }
+.floor { display: none; }
+.content { width: 84%; padding: 150px 0; }
+.content h1 { font-size: clamp(3.7rem, 7.5vw, 8rem); letter-spacing: -.055em; }
+.content h1 span { color: #fff; font-weight: 600; }
+.eyebrow { color: #ffb6b9; }
+.portrait { width: clamp(80px, 9vw, 140px); border-radius: 4px; right: 6%; bottom: 10%; border-color: #ffe2de; }
+.portrait img { border-radius: 0; }
+.bottom { left: 8%; right: 8%; color: #f4ccca; }
+@keyframes spinShape { to { transform: rotate(360deg); } }
+@keyframes morph { 50% { border-radius: 65% 35% 60% 40%; transform: rotate(18deg) scale(.92); } to { border-radius: 48% 52% 35% 65%; transform: rotate(-15deg) scale(1.05); } }
+@media (max-width: 768px) { .content { width: 86%; padding: 140px 0 180px; } .scene { inset: 3vw; } .sphere { width: 55vw; right: 2%; top: 16%; opacity: .5; } .arch, .orbit { width: 55vw; height: 55vw; right: 2%; } }
+@media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } }
