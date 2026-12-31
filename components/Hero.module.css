@@ -44,3 +44,7 @@
 @media (max-width: 768px) { .sphere { width: 60vw; right: -5%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -8%; } .content { padding: 150px 0 180px; } }
 @media (prefers-reduced-motion: reduce) { .scene::before, .sphere, .orbit { animation: none; } }
 @media (max-width: 768px) { .portrait { right: 28%; } }
+/* Cinematic depth: the ring and dust field respond on different eased layers. */
+.sphere { translate: var(--mx, 0px) var(--my, 0px); transition: translate 1s cubic-bezier(.2, .7, .2, 1); }
+.orbit, .scene::before { translate: calc(0px - var(--mx, 0px)) calc(0px - var(--my, 0px)); transition: translate 1.4s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: none), (prefers-reduced-motion: reduce) { .sphere, .orbit, .scene::before { translate: none; transition: none; } }
