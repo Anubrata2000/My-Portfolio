@@ -50,3 +50,12 @@
 .arch, .sphere { translate: var(--mx, 0px) var(--my, 0px); transition: translate .4s ease-out; }
 .orbit, .scene::before { translate: calc(0px - var(--mx, 0px)) calc(0px - var(--my, 0px)); transition: translate .7s ease-out; }
 @media (hover: none), (prefers-reduced-motion: reduce) { .arch, .sphere, .orbit, .scene::before { translate: none; transition: none; } }
+/* A full-colour portrait becomes part of the moving collage. */
+.portrait { top: 50%; right: 18%; bottom: auto; width: clamp(180px, 19vw, 280px); aspect-ratio: 4 / 5; z-index: 2; overflow: hidden; border: 2px solid #fff; border-radius: 4px; box-shadow: 18px 18px 0 #a81229, 0 24px 60px #0009; animation: portraitCollage 6s ease-in-out infinite alternate; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 0; filter: none; }
+@keyframes portraitCollage { from { transform: translateY(-50%) rotate(-4deg); } to { transform: translateY(calc(-50% - 12px)) rotate(2deg); } }
+@media (max-width: 768px) { .hero { display: block; } .content { padding: 140px 0 0; } .portrait { position: relative; top: auto; right: auto; bottom: auto; width: min(54vw, 240px); margin: 32px auto 95px; animation: portraitMobile 6s ease-in-out infinite alternate; } }
+@keyframes portraitMobile { from { transform: rotate(-3deg); } to { transform: translateY(-10px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .portrait { animation: none; transform: translateY(-50%); } }
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) { .portrait { transform: none; } }
+.scene:before { background-image: linear-gradient(135deg, #45000e, #d0273a); filter: none; }
