@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import profileImage from "@/public/profile.jpg";
+import profileImage from "@/public/profile-enhanced.jpg";
 import styles from "./Hero.module.css";
 export default function Hero() {
     return (
@@ -17,7 +17,7 @@ export default function Hero() {
                         <a className={styles.secondary} href="#contact">Contact Me <span aria-hidden="true">↗</span></a>
                         </div>
                         </div>
-                        <div className={styles.portrait}><Image src={profileImage} alt="Anubrata Chatterjee" priority sizes="(max-width: 768px) 40vw, 180px" /></div>
+                        <div className={styles.portrait}><Image src={profileImage} alt="Anubrata Chatterjee" priority sizes="(max-width: 768px) 54vw, 280px" /></div>
                         <div className={styles.bottom}><span>PORTFOLIO / 01</span><a href="#about">SCROLL TO EXPLORE ↓</a><span>SOFTWARE &amp; SYSTEMS</span></div>
                         </section>
     )
