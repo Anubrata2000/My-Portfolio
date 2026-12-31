@@ -169,3 +169,5 @@ html {
 #contact { background: radial-gradient(ellipse at 50% 100%, rgba(130,0,0,.18), transparent 65%); }
 @media (max-width: 700px) { #projects .grid { grid-template-columns: 1fr; } :where(#about,#experience,#education,#projects,#contact) h2 { font-size: clamp(2.8rem, 10vw, 4rem); } }
 @media (prefers-reduced-motion: reduce) { #projects .grid img { transition: none; } }
+@keyframes unseenWorkSettle { from { rotate: -2deg; scale: 1.12; translate: 0 5%; } to { rotate: 0deg; scale: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { #projects .glass-card img { animation: unseenWorkSettle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; } } }
