@@ -1,4 +1,5 @@
 import BackToTop from "@/components/BackToTop";
+import MusicPlayer from "@/components/MusicPlayer";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -82,6 +83,7 @@ export default function RootLayout({
         <CustomCursor />
         <ChatWidget />
         <BackToTop />
+        <MusicPlayer />
         {children}
         <script
           type="application/ld+json"
