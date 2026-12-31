@@ -46,3 +46,7 @@
 @media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.2rem, 12vw, 6rem); } .scene::before { width: 55vw; right: 0; opacity: .6; } .arch { width: 55vw; left: 45%; } .sphere, .orbit { width: 40vw; } }
 @media (prefers-reduced-motion: reduce) { .scene::before, .arch, .sphere, .orbit { animation: none; } }
 @media (max-width: 768px) { .portrait { right: 28%; } }
+/* Offset the collage planes at different speeds for a tactile, layered feel. */
+.arch, .sphere { translate: var(--mx, 0px) var(--my, 0px); transition: translate .4s ease-out; }
+.orbit, .scene::before { translate: calc(0px - var(--mx, 0px)) calc(0px - var(--my, 0px)); transition: translate .7s ease-out; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .arch, .sphere, .orbit, .scene::before { translate: none; transition: none; } }
