@@ -25,3 +25,23 @@
 @keyframes orbit { to { transform: rotateX(65deg) rotateZ(335deg); } }
 @media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.5rem, 13vw, 6rem); } .arch { width: 70vw; left: 35%; } .sphere { right: 4%; top: 18%; opacity: .55; } .orbit { width: 65vw; right: -10%; } .portrait { bottom: 9%; } .bottom span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } .actions a { transition: none; } }
+/* Uncommon-inspired editorial collage */
+.hero { background: #0b090a; }
+.scene { background: #18080b; }
+.scene::before { content: ""; position: absolute; width: 27vw; height: 65%; right: 13%; top: 12%; background: linear-gradient(#7e071c55, #290b10aa), url('/profile.jpg') center / cover; filter: grayscale(.7) contrast(1.15); transform: rotate(6deg); box-shadow: 0 25px 60px #0008; animation: collagePhoto 8s ease-in-out infinite alternate; }
+.scene::after { background: linear-gradient(90deg, #080708ee 0%, #0e080bad 45%, transparent 80%), linear-gradient(0deg, #0a0709, transparent 25%); }
+.arch { left: 48%; top: 13%; bottom: auto; width: 28vw; height: 62%; border: 0; border-radius: 0; background: repeating-linear-gradient(135deg, #d91b31 0 24px, #7a0b1c 24px 48px); box-shadow: 0 24px 70px #0008; transform: rotate(-11deg); animation: collageBlock 9s ease-in-out infinite alternate; }
+.orbit { width: 23vw; height: 45%; aspect-ratio: auto; right: 5%; top: 34%; border: 2px solid #f7bec1; border-radius: 0; transform: rotate(12deg); animation: collageOutline 7s ease-in-out infinite alternate; }
+.sphere { width: 19vw; height: 26%; aspect-ratio: auto; right: 4%; top: 15%; border-radius: 0; background: linear-gradient(135deg, #f5b8b1, #bf1c30 45%, #360812); box-shadow: 0 20px 35px #0006; transform: rotate(9deg); animation: collageBlock 6s ease-in-out infinite alternate-reverse; }
+.floor { inset: 76% -10% 0; transform: rotate(-4deg); background: repeating-linear-gradient(90deg, #b81229 0 16%, #110709 16% 32%); opacity: .45; }
+.content { width: 90%; padding: 140px 0 160px; }
+.content h1 { font-size: clamp(4rem, 10vw, 11rem); line-height: .82; font-weight: 800; text-transform: uppercase; letter-spacing: -.075em; text-shadow: 0 4px 25px #0009; }
+.content h1 span { color: #fff; font-weight: 800; }
+.eyebrow { color: #fff; }
+.portrait { border-radius: 0; border-color: #fff; transform: rotate(-5deg); }
+.portrait img { border-radius: 0; }
+@keyframes collagePhoto { to { transform: rotate(2deg) translateY(-20px) scale(1.04); } }
+@keyframes collageBlock { to { transform: rotate(3deg) translateY(18px); } }
+@keyframes collageOutline { to { transform: rotate(-8deg) translateX(-25px); } }
+@media (max-width: 768px) { .content { padding: 150px 0 180px; } .content h1 { font-size: clamp(3.2rem, 12vw, 6rem); } .scene::before { width: 55vw; right: 0; opacity: .6; } .arch { width: 55vw; left: 45%; } .sphere, .orbit { width: 40vw; } }
+@media (prefers-reduced-motion: reduce) { .scene::before, .arch, .sphere, .orbit { animation: none; } }
