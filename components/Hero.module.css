@@ -45,3 +45,7 @@
 @media (max-width: 768px) { .content { width: 86%; padding: 140px 0 180px; } .scene { inset: 3vw; } .sphere { width: 55vw; right: 2%; top: 16%; opacity: .5; } .arch, .orbit { width: 55vw; height: 55vw; right: 2%; } }
 @media (prefers-reduced-motion: reduce) { .arch, .orbit, .sphere { animation: none; } }
 @media (max-width: 768px) { .portrait { right: 28%; } }
+/* Add a responsive, eased parallax layer without changing the artwork. */
+.sphere { translate: var(--mx, 0px) var(--my, 0px); transition: translate .65s cubic-bezier(.2, .8, .2, 1); }
+.orbit { translate: calc(0px - var(--mx, 0px)) calc(0px - var(--my, 0px)); transition: translate 1s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: none), (prefers-reduced-motion: reduce) { .sphere, .orbit { translate: none; transition: none; } }
