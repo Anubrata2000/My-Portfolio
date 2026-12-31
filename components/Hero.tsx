@@ -1,9 +1,10 @@
+"use client";
 import Image from "next/image";
 import profileImage from "@/public/profile.jpg";
 import styles from "./Hero.module.css";
 export default function Hero() {
     return (
-        <section id="hero" className={styles.hero}>
+        <section id="hero" className={styles.hero} onPointerMove={(event) => { if (event.pointerType !== "mouse") return; const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width - 0.5) * 30}px`); event.currentTarget.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height - 0.5) * 30}px`); }} onPointerLeave={(event) => { event.currentTarget.style.removeProperty("--mx"); event.currentTarget.style.removeProperty("--my"); }}>
             <div className={styles.scene} aria-hidden="true">
                 <div className={styles.arch} /><div className={styles.orbit} /><div className={styles.sphere} /><div className={styles.floor} />
                 </div>
