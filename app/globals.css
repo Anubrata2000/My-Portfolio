@@ -163,7 +163,7 @@ html {
 #projects h2 { text-align: center; margin-left: auto; margin-right: auto; }
 #projects .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(1.5rem, 4vw, 4rem); }
 #projects .grid > * > div { border-radius: .4rem; }
-#projects .grid [class*="h-48"] { height: clamp(16rem, 30vw, 28rem); }
+#projects .grid [class*="h-56"] { height: clamp(16rem, 30vw, 28rem); }
 #projects .grid img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .8s; }
 #projects .grid > *:hover img { transform: scale(1.05); }
 #contact { background: radial-gradient(ellipse at 50% 100%, rgba(130,0,0,.18), transparent 65%); }
