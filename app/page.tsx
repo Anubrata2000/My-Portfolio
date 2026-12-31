@@ -1,3 +1,4 @@
+import Capabilities from "@/components/Capabilities";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -26,6 +27,7 @@ export default function Home() {
         <RevealOnScroll><About /></RevealOnScroll>
         <RevealOnScroll><Experience /></RevealOnScroll>
         <RevealOnScroll><Education /></RevealOnScroll>
+        <RevealOnScroll><Capabilities /></RevealOnScroll>
         <RevealOnScroll><Projects /></RevealOnScroll>
         <RevealOnScroll><Contact /></RevealOnScroll>
       </div>
